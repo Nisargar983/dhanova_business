@@ -8,7 +8,8 @@ const logic = require("./logic");                       // our calculations
 // ====== MONGODB CONNECTION (change only this line if needed) ======
 // MongoDB installed on this laptop : keep it as it is
 // MongoDB Atlas (online)           : paste your "mongodb+srv://..." string between the quotes
-const MONGO_URL = "mongodb://127.0.0.1:27017";
+const MONGO_URL = process.env.MONGO_URL || "mongodb://127.0.0.1:27017"; // Render gives MONGO_URL
+const PORT = process.env.PORT || 3000;                  // Render gives PORT, laptop uses 3000
 
 const app = express();                                  // create the server
 app.use(express.json());                                // read JSON sent in the request
@@ -161,7 +162,7 @@ app.post("/businesses/:id/update-twin", async (req, res) => { // learn from real
 client.connect()
   .then(() => {                                         // connection worked
     console.log("MongoDB connected");
-    app.listen(3000, () => console.log("DHANOVA running at http://localhost:3000"));
+    app.listen(PORT, () => console.log("DHANOVA running at http://localhost:" + PORT));
   })
   .catch(error => {                                     // connection failed
     console.log("MongoDB NOT connected:", error.message);
