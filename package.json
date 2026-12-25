@@ -1,0 +1,6 @@
+{
+  "name": "dhanova-simple",
+  "version": "1.0.0",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^5.1.0", "mongodb": "^6.10.0" }
+}
