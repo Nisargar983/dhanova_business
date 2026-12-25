@@ -1,0 +1,21 @@
+/* whole page: font, centre, light background */
+body { font-family: Arial, sans-serif; max-width: 750px; margin: auto; padding: 16px; background: #f2f7f2; }
+
+/* headings in dark green */
+h1, h2, h3 { color: #1b5e20; }
+
+/* each block is a white card */
+section { background: white; padding: 16px; margin: 16px 0; border-radius: 8px; border: 1px solid #ddd; }
+
+/* text boxes and dropdown */
+input, select { padding: 8px; margin: 4px; border: 1px solid #aaa; border-radius: 4px; }
+
+/* green buttons */
+button { padding: 8px 14px; margin: 4px; background: #2e7d32; color: white; border: none; border-radius: 4px; cursor: pointer; }
+
+/* tables with lines */
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { border: 1px solid #ccc; padding: 6px; text-align: left; }
+
+/* message line in dark red */
+#message { color: #b71c1c; font-weight: bold; position: sticky; top: 0; background: #f2f7f2; }

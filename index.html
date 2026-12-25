@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">                                  <!-- supports all characters -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- fits mobile screen -->
+  <title>DHANOVA</title>                                  <!-- name on the browser tab -->
+  <link rel="stylesheet" href="style.css">                <!-- connect the CSS file -->
+</head>
+<body>
+  <h1>DHANOVA: Business Advisory Assistant</h1>
+  <p id="message"></p>                                    <!-- errors and success messages -->
+
+  <!-- Screen 1: register and login -->
+  <section id="authBox">
+    <h2>Login / Register</h2>
+    <input id="name" placeholder="Name (only for register)">
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password (6+ letters)">
+    <button onclick="login()">Login</button>
+    <button onclick="register()">Register</button>
+  </section>
+
+  <!-- everything below is hidden until login -->
+  <div id="app" hidden>
+    <button onclick="logout()">Logout</button>
+
+    <section>
+      <h2>New business (create digital twin)</h2>
+      <input id="bname" placeholder="Business name">
+      <select id="category">
+        <option value="dairy">Dairy</option>
+        <option value="grocery">Grocery</option>
+        <option value="tailoring">Tailoring</option>
+        <option value="poultry">Poultry</option>
+        <option value="vegetables">Vegetables</option>
+      </select>
+      <input id="village" placeholder="Village">
+      <input id="investment" type="number" placeholder="Money needed (Rs)">
+      <input id="price" type="number" placeholder="Selling price per unit">
+      <input id="units" type="number" placeholder="Units sold per month">
+      <input id="cost" type="number" placeholder="Cost per unit">
+      <input id="fixed" type="number" placeholder="Fixed cost per month">
+      <button onclick="addBusiness()">Create</button>
+
+      <h3>Local market check</h3>
+      <input id="population" type="number" placeholder="People nearby">
+      <input id="competitors" type="number" placeholder="Competitors nearby">
+      <button onclick="checkMarket()">Check market</button>
+    </section>
+
+    <section>
+      <h2>My businesses</h2>
+      <div id="list"></div>                               <!-- filled by JavaScript -->
+    </section>
+
+    <div id="details" hidden>                             <!-- shown after opening a business -->
+      <h2 id="title"></h2>
+
+      <section>
+        <h3>1. Plan</h3>
+        <button onclick="showTwin()">Run digital twin</button>
+        <div id="twin"></div>
+      </section>
+
+      <section>
+        <h3>2. Finance</h3>
+        <input id="months" type="number" value="36" placeholder="Months">
+        <input id="risk" type="number" value="10" placeholder="Allowed loss chance %">
+        <button onclick="findLoans()">Find safe loan</button>
+        <div id="loans"></div>
+      </section>
+
+      <section>
+        <h3>3. Monitor</h3>
+        <input id="month" type="number" placeholder="Month number">
+        <input id="sold" type="number" placeholder="Units sold">
+        <input id="revenue" type="number" placeholder="Money received">
+        <input id="totalCost" type="number" placeholder="Total cost">
+        <button onclick="addMonth()">Save month</button>
+        <button onclick="showMonitor()">Compare with plan</button>
+        <div id="monitor"></div>
+      </section>
+
+      <section>
+        <h3>4. Recover</h3>
+        <button onclick="showRecover()">Show recovery options</button>
+        <button onclick="updateTwin()">Update digital twin</button>
+        <div id="recover"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>                       <!-- connect the JavaScript file -->
+</body>
+</html>
